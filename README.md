@@ -284,7 +284,7 @@ This screenshot shows:
 
 Image:
 
-![Logs](https://chatgpt.com/c/Screenshots/logs.png)
+![Logs](Screenshots/logs.png)
 
 ---
 
@@ -298,7 +298,7 @@ This screenshot shows:
 
 Image:
 
-![MQTT Out Temp](https://chatgpt.com/c/Screenshots/mqttout_temp.png)
+![MQTT Out Temp](Screenshots/mqttout_temp.png)
 
 ---
 
@@ -311,7 +311,7 @@ This screenshot shows:
 
 Image:
 
-![Groups](https://chatgpt.com/c/Screenshots/groups.png)
+![Groups](Screenshots/groups.png)
 
 ---
 
