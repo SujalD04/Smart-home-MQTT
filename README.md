@@ -270,7 +270,7 @@ This screenshot shows:
 
 Image:
 
-![Dashboard](https://chatgpt.com/c/Screenshots/dashboard.png)
+![Dashboard](Screenshots/dashboard.png)
 
 ---
 
