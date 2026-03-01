@@ -1,0 +1,916 @@
+[
+    {
+        "id": "f1a2b3c4.d5e6f7",
+        "type": "tab",
+        "label": "Smart Home MQTT",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "ddd81058a01fa0af",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "8ca683ded55e839b",
+        "type": "ui_group",
+        "name": "Classroom 1",
+        "tab": "",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4f7e2a59c9542f74",
+        "type": "ui_group",
+        "name": "Classroom 2",
+        "tab": "",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "67e31b5b5741ba0e",
+        "type": "ui_group",
+        "name": "System Status",
+        "tab": "",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0832b4544bd06fd4",
+        "type": "mqtt-broker",
+        "name": "LocalBroker",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public Broker",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "smarthome/system/state",
+        "birthQos": "1",
+        "birthRetain": "true",
+        "birthPayload": "Online",
+        "closeTopic": "smarthome/system/state",
+        "closeQos": "1",
+        "closeRetain": "true",
+        "closePayload": "Offline",
+        "willTopic": "smarthome/system/state",
+        "willQos": "1",
+        "willRetain": "true",
+        "willPayload": "Unexpected Disconnect"
+    },
+    {
+        "id": "ui_tab_smart_home",
+        "type": "ui_tab",
+        "name": "Smart Home Dashboard",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "ui_group_smart_home",
+        "type": "ui_group",
+        "name": "Sensors",
+        "tab": "ui_tab_smart_home",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "9fbab6046b9e2697",
+        "type": "ui_group",
+        "name": "Climate",
+        "tab": "ui_tab_smart_home",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "64d3c6ade33ef550",
+        "type": "ui_group",
+        "name": "Power and Security",
+        "tab": "ui_tab_smart_home",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "inject_temp",
+        "type": "inject",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Simulate Temp",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 420,
+        "y": 120,
+        "wires": [
+            [
+                "func_random_temp"
+            ]
+        ]
+    },
+    {
+        "id": "func_random_temp",
+        "type": "function",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Generate 20-30°C",
+        "func": "msg.payload = Math.floor(Math.random() * (30 - 20 + 1) + 20);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 120,
+        "wires": [
+            [
+                "pub_temp"
+            ]
+        ]
+    },
+    {
+        "id": "pub_temp",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: Temp",
+        "topic": "smarthome/livingroom/temp",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 870,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "inject_door_open",
+        "type": "inject",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Door Open",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Opened",
+        "payloadType": "str",
+        "x": 420,
+        "y": 200,
+        "wires": [
+            [
+                "pub_door"
+            ]
+        ]
+    },
+    {
+        "id": "inject_door_closed",
+        "type": "inject",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Door Closed",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Closed",
+        "payloadType": "str",
+        "x": 430,
+        "y": 260,
+        "wires": [
+            [
+                "pub_door"
+            ]
+        ]
+    },
+    {
+        "id": "pub_door",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: Door Status",
+        "topic": "smarthome/frontdoor/status",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 850,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "inject_system_status",
+        "type": "inject",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "System Online",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "System is Online",
+        "payloadType": "str",
+        "x": 440,
+        "y": 340,
+        "wires": [
+            [
+                "pub_status"
+            ]
+        ]
+    },
+    {
+        "id": "pub_status",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: Retained Status",
+        "topic": "smarthome/system/state",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 860,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "sub_wildcard",
+        "type": "mqtt in",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Sub: Wildcard (smarthome/#)",
+        "topic": "smarthome/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 460,
+        "y": 460,
+        "wires": [
+            [
+                "debug_log",
+                "route_dashboard"
+            ]
+        ]
+    },
+    {
+        "id": "debug_log",
+        "type": "debug",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Global Log",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 830,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "route_dashboard",
+        "type": "switch",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Route to UI",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "smarthome/livingroom/temp",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "smarthome/frontdoor/status",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 730,
+        "y": 520,
+        "wires": [
+            [
+                "ui_gauge_temp"
+            ],
+            [
+                "ui_text_door"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_temp",
+        "type": "ui_gauge",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Temp Gauge",
+        "group": "9fbab6046b9e2697",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Living Room Temp",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 930,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "ui_text_door",
+        "type": "ui_text",
+        "z": "f1a2b3c4.d5e6f7",
+        "group": "ui_group_smart_home",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Door Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 930,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "inject_humid",
+        "type": "inject",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Simulate Humidity",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 430,
+        "y": 620,
+        "wires": [
+            [
+                "func_humid"
+            ]
+        ]
+    },
+    {
+        "id": "func_humid",
+        "type": "function",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Generate 40-60%",
+        "func": "msg.payload = Math.floor(Math.random() * (60 - 40 + 1) + 40);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 620,
+        "wires": [
+            [
+                "pub_humid"
+            ]
+        ]
+    },
+    {
+        "id": "pub_humid",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: Humidity",
+        "topic": "smarthome/livingroom/humidity",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 840,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "sub_humid",
+        "type": "mqtt in",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Sub: Humidity",
+        "topic": "smarthome/livingroom/humidity",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 410,
+        "y": 680,
+        "wires": [
+            [
+                "ui_chart_humid"
+            ]
+        ]
+    },
+    {
+        "id": "ui_chart_humid",
+        "type": "ui_chart",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Humidity Trend",
+        "group": "9fbab6046b9e2697",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "label": "Humidity (%)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Waiting for data...",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 640,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_switch_light",
+        "type": "ui_switch",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Living Room Light",
+        "group": "ui_group_smart_home",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "topic": "smarthome/livingroom/light",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 430,
+        "y": 760,
+        "wires": [
+            [
+                "pub_light"
+            ]
+        ]
+    },
+    {
+        "id": "pub_light",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: Light Command",
+        "topic": "smarthome/livingroom/light",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 860,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "inject_power",
+        "type": "inject",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Simulate PC Power",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1120,
+        "y": 120,
+        "wires": [
+            [
+                "func_power"
+            ]
+        ]
+    },
+    {
+        "id": "func_power",
+        "type": "function",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Generate Watts",
+        "func": "msg.payload = Math.floor(Math.random() * (850 - 150 + 1) + 150);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1310,
+        "y": 120,
+        "wires": [
+            [
+                "pub_power"
+            ]
+        ]
+    },
+    {
+        "id": "pub_power",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: PC Power",
+        "topic": "smarthome/office/pc/power",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 1530,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "sub_power",
+        "type": "mqtt in",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Sub: PC Power",
+        "topic": "smarthome/office/pc/power",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1110,
+        "y": 180,
+        "wires": [
+            [
+                "ui_gauge_power"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_power",
+        "type": "ui_gauge",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "PC Power Draw",
+        "group": "64d3c6ade33ef550",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "gtype": "donut",
+        "title": "PC Power Draw",
+        "label": "W",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 1000,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1330,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "ui_slider_ac",
+        "type": "ui_slider",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "AC Thermostat",
+        "group": "ui_group_smart_home",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "smarthome/bedroom/ac/setpoint",
+        "min": 16,
+        "max": 30,
+        "step": 1,
+        "className": "",
+        "x": 1110,
+        "y": 240,
+        "wires": [
+            [
+                "pub_ac"
+            ]
+        ]
+    },
+    {
+        "id": "pub_ac",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: AC Setpoint",
+        "topic": "smarthome/bedroom/ac/setpoint",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 1540,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ui_dropdown_mode",
+        "type": "ui_dropdown",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "System Mode",
+        "group": "ui_group_smart_home",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Home",
+                "value": "home",
+                "type": "str"
+            },
+            {
+                "label": "Away",
+                "value": "away",
+                "type": "str"
+            },
+            {
+                "label": "Sleep",
+                "value": "sleep",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "smarthome/system/mode",
+        "topicType": "str",
+        "className": "",
+        "x": 1120,
+        "y": 300,
+        "wires": [
+            [
+                "pub_mode"
+            ]
+        ]
+    },
+    {
+        "id": "pub_mode",
+        "type": "mqtt out",
+        "z": "f1a2b3c4.d5e6f7",
+        "name": "Pub: System Mode",
+        "topic": "smarthome/system/mode",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 1540,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "8040c240fce3162f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
