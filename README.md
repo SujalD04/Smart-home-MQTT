@@ -3,88 +3,91 @@
 
 ## Overview
 
-This project implements a Smart Home monitoring and control system using **Node-RED** and the **MQTT (Message Queuing Telemetry Transport)** protocol with a Mosquitto broker.
+This project implements a Smart Home monitoring and control system using **Node-RED** and the **MQTT (Message Queuing Telemetry Transport)** protocol with a Mosquitto MQTT broker.
 
-The system demonstrates a complete  **Publish–Subscribe architecture** , including:
+The objective of this project is to demonstrate a fully functional  **Publish–Subscribe architecture** , including:
 
-* Multiple publishers (simulated smart home devices)
+* Multiple independent publishers
 * A multi-level wildcard subscriber
-* QoS message delivery levels
+* QoS (Quality of Service) message handling
 * Retained messages
 * Real-time dashboard visualization
 
-The implementation models a realistic IoT smart home environment with climate monitoring, power monitoring, door status tracking, and system state management.
+The system models a realistic smart home environment where devices communicate indirectly through an MQTT broker, ensuring scalability, flexibility, and loose coupling.
 
 ---
 
 ## System Architecture
 
-The system follows the MQTT publish–subscribe model, where publishers and subscribers communicate indirectly through a central broker.
+The system follows the MQTT publish–subscribe model:
 
-### Publishers
+Publishers → MQTT Broker → Subscribers → Dashboard
 
-The following simulated devices act as publishers:
+### 1. Publishers
+
+The following simulated devices act as publishers in this system:
 
 * Temperature sensor (Living Room)
 * Humidity sensor
 * Door status (Open / Closed)
 * PC power consumption monitor
-* AC thermostat setpoint
-* System mode
-* System status (retained message)
+* System status publisher (retained message)
 
-Each publisher:
+Each publisher is implemented in Node-RED using:
 
-* Uses Inject + Function nodes in Node-RED
-* Generates simulated sensor data
-* Publishes to a defined MQTT topic
-* Uses appropriate QoS levels
+* Inject nodes (to simulate device triggers)
+* Function nodes (to generate realistic data)
+* MQTT-out nodes (to publish to the broker)
 
-Publishers are completely decoupled from subscribers and do not know who consumes their data.
+Publishers do not communicate directly with subscribers. They only publish messages to specific topics on the broker.
 
 ---
 
-### MQTT Broker
+### 2. MQTT Broker
 
-* Broker Used: Mosquitto
+* Broker: Mosquitto
 * Host: localhost
 * Port: 1883
 
-The MQTT broker is responsible for:
+The broker performs the following roles:
 
-* Routing messages based on topic matching
-* Managing QoS delivery guarantees
-* Storing retained messages
-* Maintaining client connections
+* Receives messages from publishers
+* Matches topics with subscriber subscriptions
+* Routes messages to the correct subscribers
+* Handles QoS delivery acknowledgements
+* Stores retained messages for future subscribers
 
-The broker enables loose coupling between producers and consumers.
+The broker ensures loose coupling between producers and consumers.
 
 ---
 
-### Subscribers
+### 3. Subscribers
 
-The system uses two types of subscribers.
+The system includes two types of subscribers:
 
-#### 1. Wildcard Subscriber
+#### A. Dedicated Topic Subscribers
+
+These subscribe to specific topics for dashboard visualization:
+
+* smarthome/temp
+* smarthome/humidity
+* smarthome/door
+* smarthome/pcpower
+* smarthome/system/status
+
+Each subscriber updates a corresponding UI component in real-time.
+
+---
+
+#### B. Wildcard Subscriber
 
 A multi-level wildcard subscription is used:
 
 smarthome/#
 
-This subscriber receives all messages under the `smarthome` topic hierarchy.
+The `#` symbol matches all subtopics under the `smarthome` namespace.
 
-Purpose:
-
-* Global monitoring
-* Debug logging
-* Demonstrating MQTT wildcard functionality
-* Observing message routing by the broker
-
----
-
-#### 2. Dedicated Subscribers
-
-Specific MQTT-in nodes subscribe to individual topics for dashboard updates:
+This subscriber receives messages from:
 
 * smarthome/temp
 * smarthome/humidity
@@ -92,37 +95,124 @@ Specific MQTT-in nodes subscribe to individual topics for dashboard updates:
 * smarthome/pcpower
 * smarthome/system/status
 
-These subscribers update the UI in real-time.
+Purpose of wildcard subscriber:
+
+* Global monitoring
+* Debug logging
+* Demonstrating MQTT topic hierarchy
+* Showing broker routing behavior
 
 ---
 
-## Topic Hierarchy Design
+## Topic Hierarchy
 
-The project uses a structured topic naming scheme:
+The system uses a structured and scalable topic design:
 
 * smarthome/temp
 * smarthome/humidity
 * smarthome/door
 * smarthome/pcpower
-* smarthome/ac/setpoint
-* smarthome/system/mode
 * smarthome/system/status
 
 ### Design Principles
 
-* Logical grouping under a single root: smarthome
-* Clear separation of device domains
-* Easy scalability
-* Support for wildcard monitoring
-* Clean routing of data
+* Clear hierarchical structure
+* Logical grouping under a single root namespace
+* Easy scalability for additional devices
+* Support for wildcard subscriptions
+* Clean separation of device domains
 
-This structured hierarchy demonstrates best practices in MQTT topic design.
+This topic design demonstrates best practices in MQTT architecture.
+
+---
+
+## Publish–Subscribe Roles Explained
+
+### Publishers
+
+* Generate sensor data
+* Publish to specific topics
+* Are unaware of subscribers
+* Use defined QoS levels
+
+### Broker
+
+* Acts as central message router
+* Matches topic subscriptions
+* Ensures message delivery
+* Stores retained messages
+
+### Subscribers
+
+* Subscribe to relevant topics
+* Receive updates automatically
+* Update logs and dashboard components
+
+This decoupled design improves scalability and maintainability.
+
+---
+
+## Wildcard Functionality
+
+The multi-level wildcard subscription:
+
+smarthome/#
+
+allows one subscriber to receive all messages within the smart home namespace.
+
+This demonstrates:
+
+* Flexible topic filtering
+* Centralized monitoring
+* Simplified debugging
+* Easy system expansion without code changes
+
+Wildcard subscriptions are essential in large IoT systems where multiple devices publish dynamically.
+
+---
+
+## QoS (Quality of Service)
+
+MQTT supports three QoS levels:
+
+QoS 0 – At most once delivery (no acknowledgement)
+QoS 1 – At least once delivery (acknowledged)
+QoS 2 – Exactly once delivery (guaranteed no duplication)
+
+In this implementation:
+
+* Sensor data uses QoS 0 for lightweight communication.
+* Critical system status messages can use QoS 1 for reliability.
+
+QoS controls delivery reliability between publishers and subscribers via the broker.
+
+---
+
+## Retained Messages
+
+Retained messages are implemented for:
+
+smarthome/system/status
+
+When a retained message is published:
+
+* The broker stores the last message.
+* Any new subscriber immediately receives the latest status upon connection.
+
+This ensures that the dashboard always reflects the current system state, even after restart.
+
+### Difference Between QoS and Retained
+
+QoS controls delivery reliability.
+Retained controls message persistence.
+
+Both are fundamental MQTT features and are demonstrated in this project.
 
 ---
 
 ## Dashboard Visualization
 
-The system includes a live dashboard built using Node-RED Dashboard.
+The system includes a real-time dashboard built using Node-RED Dashboard.
 
 ### Dashboard Sections
 
@@ -140,104 +230,88 @@ The system includes a live dashboard built using Node-RED Dashboard.
 
 * PC Power Draw (Gauge)
 
-All widgets update dynamically as MQTT messages are received.
+All components update dynamically as MQTT messages are received from the broker.
 
-The dashboard demonstrates real-time IoT data visualization.
-
----
-
-## Publish–Subscribe Roles in the System
-
-### Publishers
-
-* Generate sensor/device data
-* Publish messages to specific topics
-* Do not know who receives the messages
-
-### MQTT Broker
-
-* Central message router
-* Matches topic subscriptions
-* Forwards messages to appropriate subscribers
-* Handles QoS acknowledgements
-* Stores retained messages
-
-### Subscribers
-
-* Subscribe to specific topics
-* Receive updates automatically
-* Update logs and dashboard components
-
-This demonstrates decoupled system communication.
+This demonstrates real-time IoT visualization.
 
 ---
 
-## Wildcard Usage
+# Screenshots and Evidence
 
-The system uses a multi-level wildcard subscription:
-
-smarthome/#
-
-The `#` symbol matches all subtopics under `smarthome`.
-
-For example, it receives:
-
-* smarthome/temp
-* smarthome/humidity
-* smarthome/door
-* smarthome/pcpower
-* smarthome/system/status
-
-### Why Wildcards Are Important
-
-* Enable centralized monitoring
-* Simplify debugging
-* Support scalable architectures
-* Allow dynamic topic expansion without code changes
-
-This demonstrates flexible topic filtering in MQTT.
+All screenshots are stored inside the `Screenshots` directory.
 
 ---
 
-## QoS (Quality of Service)
+## 1. Final Node-RED Flow Architecture
 
-MQTT supports three QoS levels:
+This screenshot shows:
 
-QoS 0 – At most once
-No acknowledgement. Fast but not guaranteed.
+* All publishers
+* MQTT broker configuration
+* Wildcard subscriber
+* Dedicated topic subscribers
+* Dashboard routing logic
 
-QoS 1 – At least once
-Message is acknowledged by receiver.
+Image:
 
-QoS 2 – Exactly once
-Highest reliability. Ensures no duplication.
-
-In this project:
-
-* Sensor data uses QoS 0 for lightweight transmission.
-* Critical system messages may use QoS 1.
-
-This demonstrates how reliability can be adjusted depending on message importance.
+/Screenshots/flow_diagram.png
 
 ---
 
-## Retained Messages
+## 2. Dashboard Visualization
 
-Retained messages are used for:
+This screenshot shows:
 
-smarthome/system/status
+* Temperature gauge
+* Humidity chart
+* PC power gauge
+* Door status
+* System status
 
-When a retained message is published:
+Image:
 
-* The broker stores the last message.
-* Any new subscriber immediately receives the latest status upon connection.
+![Dashboard](Screenshots/dashboard.png)
 
-### Difference Between QoS and Retained
+---
 
-QoS controls delivery reliability.
-Retained controls message persistence.
+## 3. Debug Log – Topic Verification
 
-Retained messages ensure the dashboard reflects the current system state even after restart.
+This screenshot shows:
+
+* Messages from at least two different topics
+* System status topic messages
+* Topic names clearly visible in debug panel
+
+Image:
+
+![Logs](Screenshots/logs.png)
+
+---
+
+## 4. MQTT Output Demonstration
+
+This screenshot shows:
+
+* MQTT-out configuration
+* Publishing behavior
+* Topic routing verification
+
+Image:
+
+![MQTT Out Temp](Screenshots/mqttout_temp.png)
+
+---
+
+## 5. Dashboard Group Layout (Optional Visual Structure)
+
+This screenshot shows:
+
+* UI grouping structure
+* Layout organization
+
+Image:
+
+![Groups](Screenshots/groups.png)
 
 ---
 
@@ -245,29 +319,25 @@ Retained messages ensure the dashboard reflects the current system state even af
 
 The system was validated by:
 
-* Confirming multiple publishers send independent messages.
-* Verifying wildcard subscriber receives all topic messages.
-* Demonstrating system status retained behavior.
-* Showing live updates on the dashboard.
-* Confirming broker routing via debug logs.
+* Confirming multiple publishers send independent messages
+* Verifying wildcard subscriber receives all topic messages
+* Demonstrating retained message behavior
+* Observing QoS-based delivery
+* Monitoring real-time dashboard updates
+
+Debug logs confirm correct broker routing and topic matching.
 
 ---
 
 ## How to Run the Project
 
-1. Install Node.js.
-2. Install Node-RED:
-   npm install -g node-red
-3. Install Mosquitto MQTT broker.
-4. Start Mosquitto:
-   mosquitto -v
-5. Start Node-RED:
-   node-red
-6. Open:
-   [http://localhost:1880](http://localhost:1880/)
-7. Deploy the flow.
-8. Open dashboard:
-   [http://localhost:1880/ui](http://localhost:1880/ui)
+1. Install Node.js
+2. Install Node-RED
+3. Install Mosquitto MQTT broker
+4. Start Mosquitto
+5. Start Node-RED
+6. Deploy the flow
+7. Open dashboard at [http://localhost:1880/ui](http://localhost:1880/ui)
 
 ---
 
@@ -276,28 +346,28 @@ The system was validated by:
 This project demonstrates:
 
 * Practical implementation of MQTT publish–subscribe architecture
-* Topic hierarchy design
-* Wildcard subscriptions
-* QoS delivery mechanisms
-* Retained message behavior
-* Real-time IoT dashboard development
-* Decoupled distributed communication
+* Structured topic hierarchy design
+* Multi-level wildcard subscriptions
+* QoS reliability mechanisms
+* Retained message persistence
+* Real-time IoT dashboard visualization
+* Decoupled distributed system communication
 
 ---
 
 ## Conclusion
 
-This Smart Home MQTT system successfully implements a modular, scalable, and real-time publish–subscribe architecture using Node-RED and Mosquitto.
+This Smart Home MQTT system successfully implements a scalable, modular, and real-time publish–subscribe architecture using Node-RED and Mosquitto.
 
 The system demonstrates:
 
 * Topic-based message routing
-* Multi-level wildcard subscriptions
-* QoS reliability mechanisms
-* Retained message persistence
+* Wildcard subscriptions
+* QoS message handling
+* Retained message behavior
 * Live IoT dashboard visualization
 
-The implementation fulfills all assignment requirements and models a realistic smart home IoT environment.
+The implementation fulfills all assignment requirements and models a realistic smart home IoT system.
 
 ---
 
